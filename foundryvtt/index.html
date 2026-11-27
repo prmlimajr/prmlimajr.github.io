@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulos para Foundry VTT</title>
+<meta name="description" content="Módulos para Foundry VTT: utilidades para qualquer sistema e ferramentas para mesas de Tormenta20.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --bg-alt: #efe7d6;
+    --surface: #fffdf8;
+    --text: #2a2118;
+    --muted: #6b5d4c;
+    --border: #e0d4bd;
+    --accent: #a3361f;
+    --accent-ink: #fff;
+    --gold: #a77b19;
+    --chip: #f1e6cf;
+    --shadow: 0 1px 2px rgba(60,40,10,.06), 0 8px 24px rgba(60,40,10,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14110e;
+      --bg-alt: #1b1712;
+      --surface: #211c16;
+      --text: #efe6d6;
+      --muted: #a8998a;
+      --border: #3a3127;
+      --accent: #e0643f;
+      --accent-ink: #1a0f08;
+      --gold: #d9a93f;
+      --chip: #2d261d;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14110e;
+    --bg-alt: #1b1712;
+    --surface: #211c16;
+    --text: #efe6d6;
+    --muted: #a8998a;
+    --border: #3a3127;
+    --accent: #e0643f;
+    --accent-ink: #1a0f08;
+    --gold: #d9a93f;
+    --chip: #2d261d;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { font-family: "Cinzel", Georgia, serif; line-height: 1.2; margin: 0; }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand { font-family: "Cinzel", serif; font-weight: 700; text-decoration: none; letter-spacing: .02em; display: flex; align-items: center; gap: 10px; }
+  .brand svg { color: var(--accent); }
+  nav.links { display: flex; gap: 20px; font-size: 14px; }
+  nav.links a { text-decoration: none; color: var(--muted); }
+  nav.links a:hover { color: var(--text); }
+  .theme-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    width: 36px; height: 36px; border-radius: 8px; cursor: pointer; display: grid; place-items: center;
+  }
+
+  /* Hero */
+  .hero { padding: 72px 0 56px; text-align: center; }
+  .eyebrow { color: var(--gold); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(32px, 6vw, 56px); margin: 14px auto 18px; max-width: 16ch; }
+  .hero p { color: var(--muted); font-size: 18px; max-width: 620px; margin: 0 auto; }
+  .stats { display: flex; justify-content: center; gap: 40px; margin-top: 36px; flex-wrap: wrap; }
+  .stat strong { display: block; font-family: "Cinzel", serif; font-size: 32px; color: var(--accent); }
+  .stat span { color: var(--muted); font-size: 14px; }
+  .cta { margin-top: 36px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px;
+    font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); cursor: pointer; font-family: inherit;
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn:hover { filter: brightness(1.05); }
+
+  /* Sections */
+  section.group { padding: 56px 0; }
+  section.group.alt { background: var(--bg-alt); border-block: 1px solid var(--border); }
+  .group-head { margin-bottom: 28px; max-width: 680px; }
+  .group-head h2 { font-size: clamp(24px, 4vw, 32px); margin: 8px 0 10px; }
+  .group-head p { color: var(--muted); margin: 0; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+  @media (max-width: 380px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
+  }
+  .media { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .media img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .9; transition: opacity .2s; }
+  .media button.play {
+    position: absolute; inset: 0; width: 100%; border: 0; background: transparent; cursor: pointer;
+    display: grid; place-items: center; padding: 0;
+  }
+  .media button.play:hover img, .media:hover img { opacity: 1; }
+  .media .play-icon {
+    position: absolute; width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(0,0,0,.65); display: grid; place-items: center; color: #fff;
+    transition: transform .15s, background .15s;
+  }
+  .media button.play:hover .play-icon { transform: scale(1.08); background: var(--accent); }
+  .media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .media.no-video {
+    background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 60%),
+                linear-gradient(135deg, var(--chip), var(--bg-alt));
+    display: grid; place-items: center; color: var(--muted); text-align: center; padding: 16px;
+  }
+  .media.no-video svg { color: var(--accent); margin-bottom: 8px; }
+  .media.no-video small { display: block; font-size: 13px; }
+
+  .body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .card h3 { font-size: 20px; }
+  .slug { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  ul.feats { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
+  ul.feats li::marker { color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--chip); color: var(--text); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 500; }
+  .chip.gold { color: var(--gold); }
+  .actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 6px; }
+  .actions .btn { padding: 8px 12px; font-size: 14px; }
+  .btn.copied { border-color: var(--gold); color: var(--gold); }
+
+  /* Install */
+  .install ol { padding-left: 20px; display: grid; gap: 10px; max-width: 720px; }
+  .install code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+    background: var(--chip); padding: 2px 6px; border-radius: 6px; word-break: break-all;
+  }
+  .note {
+    margin-top: 24px; max-width: 720px; padding: 14px 16px; border-left: 3px solid var(--gold);
+    background: var(--surface); border-radius: 0 10px 10px 0; font-size: 14px; color: var(--muted);
+  }
+
+  footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); }
+
+  @media (max-width: 640px) {
+    nav.links { display: none; }
+    .hero { padding: 48px 0 40px; }
+    .stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 2v20M3 7l9 5 9-5"/></svg>
+      Módulos Foundry VTT
+    </a>
+    <nav class="links">
+      <a href="#universais">Qualquer sistema</a>
+      <a href="#tormenta20">Tormenta20</a>
+      <a href="#instalar">Instalação</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Alternar tema claro/escuro">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Feito por um mestre, para mestres</div>
+      <h1>Módulos para deixar sua mesa no Foundry mais fluida</h1>
+      <p>Utilidades para qualquer sistema e um conjunto de ferramentas para Tormenta20: criação de fichas, encontros, tesouros, lojas, batalhas em massa e jogo presencial pelo celular.</p>
+      <div class="stats">
+        <div class="stat"><strong>9</strong><span>módulos</span></div>
+        <div class="stat"><strong>6</strong><span>para Tormenta20</span></div>
+        <div class="stat"><strong>v12–v14</strong><span>Foundry VTT</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#tormenta20">Ver os módulos</a>
+        <a class="btn" href="https://github.com/prmlimajr" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="group alt" id="universais">
+    <div class="wrap">
+      <div class="group-head">
+        <div class="eyebrow">Qualquer sistema</div>
+        <h2>Utilidades gerais</h2>
+        <p>Funcionam em qualquer mundo, independente do sistema de regras.</p>
+      </div>
+      <div class="grid" data-group="universal"></div>
+    </div>
+  </section>
+
+  <section class="group" id="tormenta20">
+    <div class="wrap">
+      <div class="group-head">
+        <div class="eyebrow">Sistema Tormenta20</div>
+        <h2>Ferramentas para Tormenta20</h2>
+        <p>Módulos que automatizam regras do livro e tiram trabalho braçal do mestre e dos jogadores. Vários deles conversam entre si.</p>
+      </div>
+      <div class="grid" data-group="t20"></div>
+    </div>
+  </section>
+
+  <section class="group alt install" id="instalar">
+    <div class="wrap">
+      <div class="group-head">
+        <div class="eyebrow">Instalação</div>
+        <h2>Como instalar</h2>
+      </div>
+      <ol>
+        <li>No Foundry, abra <strong>Add-on Modules → Install Module</strong>.</li>
+        <li>No campo <strong>Manifest URL</strong>, cole o manifesto do módulo (botão <em>Copiar manifesto</em> em cada card). O formato é <code>https://github.com/prmlimajr/&lt;módulo&gt;/releases/latest/download/module.json</code></li>
+        <li>Clique em <strong>Install</strong> e ative o módulo no mundo em <strong>Manage Modules</strong>.</li>
+      </ol>
+      <div class="note">
+        Tormenta20 é uma marca da Jambô Editora. Os módulos que reproduzem textos dos livros (como o Construtor de Ficha e a Batalha em Massa) são para uso pessoal e não são produtos oficiais.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Módulos de código aberto para Foundry VTT · <a href="https://github.com/prmlimajr" target="_blank" rel="noopener">github.com/prmlimajr</a>
+  </div>
+</footer>
+
+<script>
+const GH = "https://github.com/prmlimajr/";
+const MODULES = [
+  {
+    id: "alternative-screens", group: "universal", title: "Alternative Screens", video: "Blzcgc7DuSw",
+    foundry: "v12–v13",
+    desc: "Telas personalizadas para os momentos de espera da sessão.",
+    feats: ["Tela de loading própria ao carregar o mundo", "Transição personalizada ao trocar de cena", "Tela de pausa customizada"]
+  },
+  {
+    id: "distancia-metros", group: "universal", title: "Distância em Metros", video: "3Sq2TNqW16Y",
+    foundry: "v12–v13",
+    desc: "Mede a distância em metros entre tokens, sem régua.",
+    feats: ["Rótulo de distância ao passar o mouse", "Relatório de distâncias no chat", "API para usar em macros"]
+  },
+  {
+    id: "multi-token-selector", group: "universal", title: "Multi Token Selector", video: "mqsCpU63VBk",
+    foundry: "v12–v13",
+    desc: "Um ator, vários tokens: formas, disfarces, montarias e transformações.",
+    feats: ["Vários tokens por ator", "O dono troca de token pelo HUD", "Efeito visual de morph na troca"]
+  },
+  {
+    id: "t20-construtor-ficha", group: "t20", title: "T20 — Construtor de Ficha", video: "MrYX-p_H8wY",
+    foundry: "v14", system: "Tormenta20 ≥ 1.6.7",
+    desc: "Wizard passo a passo para criar personagens e assistente para subir de nível.",
+    feats: ["Raça, atributos, classe, magias, perícias, origem e devoção", "Equipamento inicial e tibares", "Subir de nível com poderes, magias e multiclasse", "Suporte opcional aos Suplementos de Arton"]
+  },
+  {
+    id: "t20-calcular-nd-encontro", group: "t20", title: "T20 — ND do Encontro", video: "zInQF8ELJMg",
+    foundry: "v12–v13", system: "Tormenta20",
+    desc: "Calcula o ND de encontros com várias ameaças, seguindo as regras do livro.",
+    feats: ["ND exibido no topo do rastreador de combate", "Desafios compostos com ameaças de ND diferentes", "Ignore combatentes com o botão direito", "Sugere o ND ao Gerador de Tesouros"]
+  },
+  {
+    id: "t20-gerador-tesouro", group: "t20", title: "T20 — Gerador de Tesouros", video: "zInQF8ELJMg",
+    foundry: "v12–v13", system: "Tormenta20",
+    desc: "Gera tesouros aleatórios pela tabela de Tesouro por ND de Tormenta20.",
+    feats: ["Riquezas, equipamentos, poções, superiores e mágicos", "Baú animado ao fim do combate", "Converte moedas e distribui entre os jogadores"]
+  },
+  {
+    id: "t20-mercador", group: "t20", title: "T20 — Mercador", video: "QuZevJeCYjo",
+    foundry: "v14", system: "Tormenta20 ≥ 1.6.7",
+    desc: "Transforma qualquer ator ou token numa loja com carrinho de compras.",
+    feats: ["Nome da loja, retrato e fala do vendedor", "Categorias e perfis de loja prontos, com margem de preço", "Jogadores compram e vendem itens pela metade do preço", "Mestre vê os carrinhos e aplica descontos"]
+  },
+  {
+    id: "t20-batalha-em-massa", group: "t20", title: "T20 — Batalha em Massa", video: "GX8_Epvd93Y",
+    foundry: "v14", system: "Tormenta20 ≥ 1.6.7",
+    desc: "As batalhas em massa da Guerra Artoniana (Apêndice B) num painel para toda a mesa.",
+    feats: ["Exércitos, generais e tabela de inimigos", "Eventos dos heróis e testes de Guerra", "Condução das etapas guiada pelo mestre"]
+  },
+  {
+    id: "t20-ficha-mobile", group: "t20", title: "T20 — Ficha Mobile", video: null,
+    foundry: "v13", system: "Tormenta20",
+    desc: "Para jogo presencial: o celular do jogador vira só a ficha e o chat.",
+    feats: ["Sem mapa, sem som e sem a interface do Foundry", "Ficha em uma coluna e chat com aviso de novidade", "Dados 3D opcionais (Dice So Nice)", "Mestre e TV não são afetados"]
+  }
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const playSvg = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const ghSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>';
+const copySvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const phoneSvg = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>';
+
+function media(m) {
+  if (!m.video) {
+    return `<div class="media no-video"><div>${phoneSvg}<strong>Celular como ficha</strong><small>Vídeo em breve</small></div></div>`;
+  }
+  return `<div class="media">
+    <button class="play" data-video="${esc(m.video)}" aria-label="Assistir ao vídeo de ${esc(m.title)}">
+      <img src="https://i.ytimg.com/vi/${esc(m.video)}/hqdefault.jpg" alt="" loading="lazy">
+      <span class="play-icon">${playSvg}</span>
+    </button>
+  </div>`;
+}
+
+function card(m) {
+  const repo = GH + m.id;
+  const manifest = `${repo}/releases/latest/download/module.json`;
+  const chips = [`<span class="chip">Foundry ${esc(m.foundry)}</span>`];
+  if (m.system) chips.push(`<span class="chip gold">${esc(m.system)}</span>`);
+  return `<article class="card">
+    ${media(m)}
+    <div class="body">
+      <div>
+        <h3>${esc(m.title)}</h3>
+        <div class="slug">${esc(m.id)}</div>
+      </div>
+      <p>${esc(m.desc)}</p>
+      <ul class="feats">${m.feats.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+      <div class="chips">${chips.join("")}</div>
+      <div class="actions">
+        <a class="btn" href="${repo}" target="_blank" rel="noopener">${ghSvg} Repositório</a>
+        <button class="btn copy" data-manifest="${esc(manifest)}">${copySvg} <span>Copiar manifesto</span></button>
+      </div>
+    </div>
+  </article>`;
+}
+
+document.querySelectorAll("[data-group]").forEach(grid => {
+  grid.innerHTML = MODULES.filter(m => m.group === grid.dataset.group).map(card).join("");
+});
+
+document.addEventListener("click", async e => {
+  const play = e.target.closest("button.play");
+  if (play) {
+    const id = play.dataset.video;
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+    iframe.title = play.getAttribute("aria-label");
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+    play.replaceWith(iframe);
+    return;
+  }
+  const copy = e.target.closest("button.copy");
+  if (copy) {
+    const label = copy.querySelector("span");
+    try {
+      await navigator.clipboard.writeText(copy.dataset.manifest);
+      label.textContent = "Copiado!";
+    } catch {
+      window.prompt("Copie o manifesto:", copy.dataset.manifest);
+      return;
+    }
+    copy.classList.add("copied");
+    setTimeout(() => { label.textContent = "Copiar manifesto"; copy.classList.remove("copied"); }, 1800);
+  }
+});
+
+// Tema
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch {}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const isDark = root.dataset.theme
+    ? root.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = isDark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+});
+</script>
+</body>
+</html>
