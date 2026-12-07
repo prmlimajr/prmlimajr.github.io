@@ -194,7 +194,7 @@
       <h1>Módulos para deixar sua mesa no Foundry mais fluida</h1>
       <p>Utilidades para qualquer sistema e um conjunto de ferramentas para Tormenta20: criação de fichas, encontros, tesouros, lojas, batalhas em massa, exploração de masmorras e jogo presencial pelo celular.</p>
       <div class="stats">
-        <div class="stat"><strong>10</strong><span>módulos</span></div>
+        <div class="stat"><strong>12</strong><span>módulos</span></div>
         <div class="stat"><strong>7</strong><span>para Tormenta20</span></div>
         <div class="stat"><strong>v12–v14</strong><span>Foundry VTT</span></div>
       </div>
@@ -264,10 +264,24 @@ const MODULES = [
     feats: ["Tela de loading própria ao carregar o mundo", "Transição personalizada ao trocar de cena", "Tela de pausa customizada"]
   },
   {
+    id: "chat-actor", group: "universal", title: "Chat Actor", video: null,
+    placeholder: { icon: "chat", label: "Token no chat" },
+    foundry: "v12–v14",
+    desc: "Mostra o token do ator antes do nome dele no chat, nas rolagens.",
+    feats: ["Imagem do token ou retrato do ator ao lado do nome", "Clique na imagem para centralizar no token", "Opção de mostrar em todas as mensagens do ator", "Tamanho da imagem ajustável"]
+  },
+  {
     id: "distancia-metros", group: "universal", title: "Distância em Metros", video: "3Sq2TNqW16Y",
     foundry: "v12–v13",
     desc: "Mede a distância em metros entre tokens, sem régua.",
     feats: ["Rótulo de distância ao passar o mouse", "Relatório de distâncias no chat", "API para usar em macros"]
+  },
+  {
+    id: "fiat-lux", group: "universal", title: "Fiat Lux", video: null,
+    placeholder: { icon: "light", label: "Luz pelo HUD" },
+    foundry: "v12–v14",
+    desc: "Um botão no HUD do token para ele emitir luz, com raio customizável.",
+    feats: ["Clique para acender ou apagar; a luz original volta ao apagar", "Botão direito para definir raio, penumbra e cor", "Raio salvo por token, com padrões do mundo", "Animação de tocha, pulsar ou chama; API para macros"]
   },
   {
     id: "multi-token-selector", group: "universal", title: "Multi Token Selector", video: "mqsCpU63VBk",
@@ -313,6 +327,7 @@ const MODULES = [
   },
   {
     id: "t20-ficha-mobile", group: "t20", title: "T20 — Ficha Mobile", video: null,
+    placeholder: { icon: "phone", label: "Celular como ficha" },
     foundry: "v13", system: "Tormenta20",
     desc: "Para jogo presencial: o celular do jogador vira só a ficha e o chat.",
     feats: ["Sem mapa, sem som e sem a interface do Foundry", "Ficha em uma coluna e chat com aviso de novidade", "Dados 3D opcionais (Dice So Nice)", "Mestre e TV não são afetados"]
@@ -323,11 +338,18 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const playSvg = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 const ghSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>';
 const copySvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-const phoneSvg = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>';
+const placeholderSvg = paths => `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const placeholderIcons = {
+  phone: placeholderSvg('<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>'),
+  chat: placeholderSvg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="8.5" cy="10" r="1.5"/><path d="M12 10h5"/>'),
+  light: placeholderSvg('<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>')
+};
 
 function media(m) {
   if (!m.video) {
-    return `<div class="media no-video"><div>${phoneSvg}<strong>Celular como ficha</strong><small>Vídeo em breve</small></div></div>`;
+    const ph = m.placeholder ?? {};
+    const icon = placeholderIcons[ph.icon] ?? placeholderIcons.phone;
+    return `<div class="media no-video"><div>${icon}<strong>${esc(ph.label ?? m.title)}</strong><small>Vídeo em breve</small></div></div>`;
   }
   return `<div class="media">
     <button class="play" data-video="${esc(m.video)}" aria-label="Assistir ao vídeo de ${esc(m.title)}">
