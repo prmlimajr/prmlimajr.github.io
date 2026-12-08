@@ -192,10 +192,10 @@
     <div class="wrap">
       <div class="eyebrow">Feito por um mestre, para mestres</div>
       <h1>Módulos para deixar sua mesa no Foundry mais fluida</h1>
-      <p>Utilidades para qualquer sistema e um conjunto de ferramentas para Tormenta20: criação de fichas, encontros, tesouros, lojas, batalhas em massa, exploração de masmorras e jogo presencial pelo celular.</p>
+      <p>Utilidades para qualquer sistema e um conjunto de ferramentas para Tormenta20: criação de fichas, encontros, tesouros, lojas, duração de efeitos, batalhas em massa, exploração de masmorras e jogo presencial pelo celular.</p>
       <div class="stats">
-        <div class="stat"><strong>12</strong><span>módulos</span></div>
-        <div class="stat"><strong>7</strong><span>para Tormenta20</span></div>
+        <div class="stat"><strong>13</strong><span>módulos</span></div>
+        <div class="stat"><strong>8</strong><span>para Tormenta20</span></div>
         <div class="stat"><strong>v12–v14</strong><span>Foundry VTT</span></div>
       </div>
       <div class="cta">
@@ -264,8 +264,7 @@ const MODULES = [
     feats: ["Tela de loading própria ao carregar o mundo", "Transição personalizada ao trocar de cena", "Tela de pausa customizada"]
   },
   {
-    id: "chat-actor", group: "universal", title: "Chat Actor", video: null,
-    placeholder: { icon: "chat", label: "Token no chat" },
+    id: "chat-actor", group: "universal", title: "Chat Actor", video: "Z1sDibN1Bcs",
     foundry: "v12–v14",
     desc: "Mostra o token do ator antes do nome dele no chat, nas rolagens.",
     feats: ["Imagem do token ou retrato do ator ao lado do nome", "Clique na imagem para centralizar no token", "Opção de mostrar em todas as mensagens do ator", "Tamanho da imagem ajustável"]
@@ -277,8 +276,7 @@ const MODULES = [
     feats: ["Rótulo de distância ao passar o mouse", "Relatório de distâncias no chat", "API para usar em macros"]
   },
   {
-    id: "fiat-lux", group: "universal", title: "Fiat Lux", video: null,
-    placeholder: { icon: "light", label: "Luz pelo HUD" },
+    id: "fiat-lux", group: "universal", title: "Fiat Lux", video: "Da4B25-buxk",
     foundry: "v12–v14",
     desc: "Um botão no HUD do token para ele emitir luz, com raio customizável.",
     feats: ["Clique para acender ou apagar; a luz original volta ao apagar", "Botão direito para definir raio, penumbra e cor", "Raio salvo por token, com padrões do mundo", "Animação de tocha, pulsar ou chama; API para macros"]
@@ -331,6 +329,12 @@ const MODULES = [
     foundry: "v13", system: "Tormenta20",
     desc: "Para jogo presencial: o celular do jogador vira só a ficha e o chat.",
     feats: ["Sem mapa, sem som e sem a interface do Foundry", "Ficha em uma coluna e chat com aviso de novidade", "Dados 3D opcionais (Dice So Nice)", "Mestre e TV não são afetados"]
+  },
+  {
+    id: "t20-contador-efeito", group: "t20", title: "T20 — Contador de Efeitos", video: "0GJIac0zGaw",
+    foundry: "v13–v14", system: "Tormenta20 ≥ 1.6.7",
+    desc: "Controla quantos turnos cada efeito dura e cobra a sustentação de magias a cada rodada.",
+    feats: ["Pergunta a duração ao adicionar um efeito, em turnos ou rodadas", "Remove o efeito sozinho quando a duração acaba", "Durações restantes no rastreador de combate", "Confirma magias sustentadas a cada turno e cobra os PM; recusar encerra a magia"]
   }
 ];
 
