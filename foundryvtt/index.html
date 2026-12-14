@@ -113,7 +113,7 @@
     background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
     overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
   }
-  .media { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .media { position: relative; flex: none; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
   .media img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .9; transition: opacity .2s; }
   .media button.play {
     position: absolute; inset: 0; width: 100%; border: 0; background: transparent; cursor: pointer;
@@ -306,7 +306,7 @@ const MODULES = [
     feats: ["Lista por ND com token, tipo, papel (solo/lacaio) e ND", "Filtros por nome, tipo, faixa de ND, papel e fonte", "Ficha completa da ameaça ao lado da lista", "Monta encontros, calcula o ND e coloca os tokens na cena"]
   },
   {
-    id: "t20-gerador-tesouro", group: "t20", title: "T20 — Gerador de Tesouros", video: "zInQF8ELJMg",
+    id: "t20-gerador-tesouro", group: "t20", title: "T20 — Gerador de Tesouros", video: "G1TWvP4T-is",
     foundry: "v12–v13", system: "Tormenta20",
     desc: "Gera tesouros aleatórios pela tabela de Tesouro por ND de Tormenta20.",
     feats: ["Riquezas, equipamentos, poções, superiores e mágicos", "Baú animado ao fim do combate", "Converte moedas e distribui entre os jogadores"]
